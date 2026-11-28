@@ -60,7 +60,7 @@ A handful of packages in this repo depend on others in this repo. `aurutils` han
 
 ## Fleet workflow
 
-Always build on phoenix first, run `pacman -Syu` on phoenix, and only update the other two machines a day or two later if nothing broke. Library-rebuild triggers (new glibc/openssl/python/etc.) are caught by `checkrebuild` after the system update, which is why `aur-rebuild.sh` runs it. After `update_sync.sh` and `pacman -Syu`, `checkrebuild -i jantman` must list only `IGNORE_PACKAGES` and `NO_LIB_REBUILD` entries; anything else is a rebuild that did not reach the host.
+Always build on phoenix first, run `pacman -Syu` on phoenix, and only update the other two machines a day or two later if nothing broke. Library-rebuild triggers (new glibc/openssl/python/etc.) are caught by `checkrebuild` after the system update, which is why `aur-rebuild.sh` runs it. After `update_sync.sh` and `pacman -Syu`, `checkrebuild -i jantman | awk '$1 == "jantman"'` must list only `IGNORE_PACKAGES` and `NO_LIB_REBUILD` entries; anything else is a rebuild that did not reach the host. `-i` *adds* a repo to checkrebuild's default scope (every `foreign` package), so unfiltered output also lists every installed package that is in no repo.
 
 ## Future / deferred work
 

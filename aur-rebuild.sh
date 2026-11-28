@@ -179,5 +179,6 @@ fi
 echo ""
 echo "=== Done ==="
 echo "Run ./update_sync.sh to sync to S3, then 'sudo pacman -Syu'."
-echo "Afterwards 'checkrebuild -i $REPO_NAME' should list only: ${IGNORE_PACKAGES[*]} ${NO_LIB_REBUILD[*]}"
+echo "Afterwards this should list only: ${IGNORE_PACKAGES[*]} ${NO_LIB_REBUILD[*]}"
+echo "  checkrebuild -i $REPO_NAME | awk '\$1 == \"$REPO_NAME\"'"
 echo "Anything else listed is a rebuild that did not reach this host."
