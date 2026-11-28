@@ -71,7 +71,8 @@ srcinfo_field() {
 bump_rebuild() {
     local pkg=$1 dir="$AURDEST/$1" cur epoch pkgver pkgrel pb_ver new_rel expected tmp got
 
-    aur fetch "$pkg"
+    # aur fetch clones/updates in the current directory, so run it from $AURDEST
+    (cd "$AURDEST" && aur fetch "$pkg")
     if [[ ! -f "$dir/PKGBUILD" ]]; then
         echo "ERROR: no PKGBUILD for $pkg in $dir (split package? pass its pkgbase)" >&2
         return 1
