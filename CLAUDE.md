@@ -42,7 +42,7 @@ checkrebuild -i jantman
 
 ## Architecture notes
 
-- **`aur-rebuild.sh`** wraps `aur sync --upgrades` (AUR version updates) followed by a `checkrebuild`-driven loop that rebuilds packages whose linked libraries have changed. Library rebuilds use `aur sync --no-ver -f` so aurutils doesn't skip a same-version package — see commit `57b75c4`. `IGNORE_PACKAGES` at the top of the script lists packages that must be updated manually (kept in sync between the upgrade pass and the rebuild loop).
+- **`aur-rebuild.sh`** wraps `aur sync --upgrades` (AUR version updates) followed by a `checkrebuild`-driven loop that rebuilds packages whose linked libraries have changed. Library rebuilds and `--force` go through `bump_rebuild`, which builds a temporary copy of the aurutils clone with a decimal pkgrel bump (`3.2p4-1` → `3.2p4-1.1` → `1.2`) and fails unless the repo then holds exactly that version. **Never rebuild at an unchanged pkgver-pkgrel**: pacman upgrades by version alone, so no host installs the rebuild, and its same-named file fails the checksum wherever the old one is cached. `aur sync --no-ver -f` (commit `57b75c4`) did exactly that, which is how 8 perl/python rebuilds on 2026-11-28 never reached phoenix. The clone in `~/.cache/aurutils/sync/` is never edited, because `aur fetch` merges fast-forward only. `IGNORE_PACKAGES` lists packages that must be updated manually (skipped by both the upgrade pass and the rebuild loop). `NO_LIB_REBUILD` lists repackaged binaries (`cura-bin`, `edrawmax-bin`, `zoom`) that `checkrebuild` flags on every run and that a rebuild cannot change; they skip only the rebuild loop.
 - **`aur-prune.sh`** uses `aur repo --list` as the source of truth for repo contents and matches package filenames in `repo/` with a regex anchored on `pkgname-pkgver-pkgrel-arch.pkg.tar.*` so it doesn't accidentally match packages with overlapping name prefixes.
 - **`update_sync.sh`** regenerates `repo/index.html` via `arch_repo_index.py` (reads the repo's `.db.tar.gz` directly), then `aws s3 sync --delete` to `s3://archrepo.jasonantman.com/current/`. The `--delete` is intentional — old package versions removed by `repo-add`/`repo-remove` should disappear from S3 too. Note the script's caveat about `repo-add` doing lexicographic, not version-aware, comparison when multiple versions of the same package are in the source dir.
 - **`arch_repo_index.py`** parses the pacman repo `.db.tar.gz` (a tar of `desc` files) to build an HTML index. Standalone Python script with `pytz`/`tzlocal` deps.
@@ -60,7 +60,7 @@ A handful of packages in this repo depend on others in this repo. `aurutils` han
 
 ## Fleet workflow
 
-Always build on phoenix first, run `pacman -Syu` on phoenix, and only update the other two machines a day or two later if nothing broke. Library-rebuild triggers (new glibc/openssl/python/etc.) are caught by `checkrebuild` after the system update, which is why `aur-rebuild.sh` runs it.
+Always build on phoenix first, run `pacman -Syu` on phoenix, and only update the other two machines a day or two later if nothing broke. Library-rebuild triggers (new glibc/openssl/python/etc.) are caught by `checkrebuild` after the system update, which is why `aur-rebuild.sh` runs it. After `update_sync.sh` and `pacman -Syu`, `checkrebuild -i jantman` must list only `IGNORE_PACKAGES` and `NO_LIB_REBUILD` entries; anything else is a rebuild that did not reach the host.
 
 ## Future / deferred work
 

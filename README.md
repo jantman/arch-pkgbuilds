@@ -59,6 +59,11 @@ checkrebuild -i jantman
 
 This is also run automatically as part of `./aur-rebuild.sh`.
 
+Rebuilds get a decimal pkgrel bump (`1` → `1.1` → `1.2`) so that pacman actually
+installs them. After `./update_sync.sh` and `sudo pacman -Syu`, `checkrebuild -i jantman`
+should list only the packages in `IGNORE_PACKAGES` and `NO_LIB_REBUILD` in
+`aur-rebuild.sh`. Anything else listed is a rebuild that never reached the host.
+
 ## Pruning Unused Packages
 
 Find and remove repo packages that aren't installed on any machine:
