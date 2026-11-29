@@ -22,10 +22,7 @@ AURDEST="${AURDEST:-$HOME/.cache/aurutils/sync}"
 
 # Packages to ignore (equivalent to IGNORE_PACKAGES in rebuild.py)
 IGNORE_PACKAGES=(
-    lego-git
     brother-mfc-j5945dw
-    python-ajsonrpc
-    entangle
 )
 
 # Packages checkrebuild flags on every run although rebuilding them changes
