@@ -95,7 +95,6 @@ list in `aur-rebuild.sh`). These must be built/updated manually.
 
 ## Legacy
 
-- `rebuild.py` - replaced by `aur-rebuild.sh` (uses aurutils)
 - `aurget.sh` - replaced by `aur sync --database jantman <pkg>`
 - `*/PKGBUILD` directories - historical snapshots; no longer updated.
   aurutils tracks PKGBUILDs (with full git history) in `~/.cache/aurutils/sync/`

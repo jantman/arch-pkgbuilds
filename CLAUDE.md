@@ -47,7 +47,7 @@ checkrebuild -i jantman
 - **`update_sync.sh`** regenerates `repo/index.html` via `arch_repo_index.py` (reads the repo's `.db.tar.gz` directly), then `aws s3 sync --delete` to `s3://archrepo.jasonantman.com/current/`. The `--delete` is intentional — old package versions removed by `repo-add`/`repo-remove` should disappear from S3 too. Note the script's caveat about `repo-add` doing lexicographic, not version-aware, comparison when multiple versions of the same package are in the source dir.
 - **`arch_repo_index.py`** parses the pacman repo `.db.tar.gz` (a tar of `desc` files) to build an HTML index. Standalone Python script with `pytz`/`tzlocal` deps.
 - **`repo/`** is gitignored and contains the actual `.pkg.tar.{zst,xz}` files plus `jantman.db.tar.gz`. Never commit it.
-- **`rebuild.py`** and **`aurget.sh`** are legacy (pre-aurutils). Don't extend them; use the `aur-*.sh` scripts.
+- **`aurget.sh`** is legacy (pre-aurutils). Don't extend it; use the `aur-*.sh` scripts.
 
 ## Inter-package dependencies
 

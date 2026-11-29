@@ -1,6 +1,6 @@
 #!/bin/bash
 # aur-rebuild.sh - Check for AUR updates and library rebuilds
-# Replaces rebuild.py using aurutils + rebuild-detector
+# Uses aurutils + rebuild-detector
 #
 # Usage:
 #   ./aur-rebuild.sh              # Check for updates and build them
@@ -20,7 +20,7 @@ set -euo pipefail
 REPO_NAME="jantman"
 AURDEST="${AURDEST:-$HOME/.cache/aurutils/sync}"
 
-# Packages to ignore (equivalent to IGNORE_PACKAGES in rebuild.py)
+# Packages to ignore
 IGNORE_PACKAGES=(
     brother-mfc-j5945dw
 )
