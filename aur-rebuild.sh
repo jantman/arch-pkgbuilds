@@ -28,12 +28,19 @@ IGNORE_PACKAGES=(
     entangle
 )
 
-# Repackaged upstream binaries. checkrebuild flags them on every run, and
-# rebuilding them changes nothing, so they are skipped by the library-rebuild
-# loop only. Unlike IGNORE_PACKAGES, they still get AUR upgrades.
+# Packages checkrebuild flags on every run although rebuilding them changes
+# nothing, so they are skipped by the library-rebuild loop only. Unlike
+# IGNORE_PACKAGES, they still get AUR upgrades.
+#  - cura-bin, edrawmax-bin, zoom: repackaged upstream binaries.
+#  - meshlab: its plugins need libmeshlab-common.so from /usr/lib/meshlab with
+#    no RPATH (the meshlab binary loads it first), so ldd always says "not
+#    found". That hides a real soname break (GLEW 2.2 -> 2.3 in 2026); check by
+#    hand, then ./aur-rebuild.sh --force meshlab if this prints anything:
+#      LD_LIBRARY_PATH=/usr/lib/meshlab ldd /usr/lib/meshlab/plugins/*.so | grep 'not found'
 NO_LIB_REBUILD=(
     cura-bin
     edrawmax-bin
+    meshlab
     zoom
 )
 
